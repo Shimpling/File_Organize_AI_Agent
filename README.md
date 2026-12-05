@@ -35,10 +35,10 @@ Few-Shot Prompting: Supplies multi-step input/output examples demonstrating prop
 Support DSL command
 
 '''
-MKDIR "<folder_path>"                       # Create top-level or nested folders
-RENAME "<current_rel_path>" "<new_name>"    # Rename a file in place (filename only)
-MOVE "<source_rel_path>" "<dest_folder>"    # Move a file into a target folder
-DELETE "<target_rel_path>"                  # Remove a file or folder (requires confirmation)
+    MKDIR "<folder_path>"                       # Create top-level or nested folders
+    RENAME "<current_rel_path>" "<new_name>"    # Rename a file in place (filename only)
+    MOVE "<source_rel_path>" "<dest_folder>"    # Move a file into a target folder
+    DELETE "<target_rel_path>"                  # Remove a file or folder (requires confirmation)
 '''
 
 Error Handling & Safety Checks
@@ -55,40 +55,40 @@ Persistent Audit Trail: Every SUCCESS, BLOCKED, and ERROR action is recorded wit
 🚀 Local Setup & Installation
 1. Clone the Repository
 
-git clone [https://github.com/Shimpling/File_Organize_AI_Agent.git](https://github.com/Shimpling/File_Organize_AI_Agent.git)
-cd File_Organize_AI_Agent
+    git clone [https://github.com/Shimpling/File_Organize_AI_Agent.git](https://github.com/Shimpling/File_Organize_AI_Agent.git)
+    cd File_Organize_AI_Agent
 
 2. Create and Activate a Virtual Environment
 Windows (PowerShell):
 '''
-PowerShell
+    PowerShell
 
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+    python -m venv venv
+    .\venv\Scripts\Activate.ps1
 '''
 macOS / Linux / Git Bash:
 '''
-Bash
+    Bash
 
-python3 -m venv venv
-source venv/bin/activate
+    python3 -m venv venv
+    source venv/bin/activate
 '''
 3. Install Dependencies
 '''
-Bash
+    Bash
 
-python -m pip install -r requirements.txt
+    python -m pip install -r requirements.txt
 '''
 4. Configure Your Gemini API Key
 '''
-Create a .env file in the project root directory and add your Google AI Studio API key:
+    Create a .env file in the project root directory and add your Google AI Studio API key:
 
-Code snippet
-your_api_key
+    Code snippet
+    your_api_key
 '''
 5. Run the Application
 '''
-Bash
-streamlit run app.py
+    Bash
+    streamlit run app.py
 '''
 Open http://localhost:8501 in your browser, use the sidebar to load sample messy files (or upload your own), generate a DSL plan, confirm execution, and download organized_bundle.zip

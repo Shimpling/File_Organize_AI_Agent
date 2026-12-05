@@ -53,12 +53,12 @@ API Rate-Limit Resilience: generate_dsl_plan() catches transient 429 (rate limit
 Persistent Audit Trail: Every SUCCESS, BLOCKED, and ERROR action is recorded with a UTC timestamp in audit.log.
 
 🚀 Local Setup & Installation
-1. Clone the Repository
+**1. Clone the Repository**
 
     git clone [https://github.com/Shimpling/File_Organize_AI_Agent.git](https://github.com/Shimpling/File_Organize_AI_Agent.git)
     cd File_Organize_AI_Agent
 
-2. Create and Activate a Virtual Environment
+**2. Create and Activate a Virtual Environment**
 Windows (PowerShell):
 '''
     PowerShell
@@ -73,20 +73,20 @@ macOS / Linux / Git Bash:
     python3 -m venv venv
     source venv/bin/activate
 '''
-3. Install Dependencies
+**3. Install Dependencies**
 '''
     Bash
 
     python -m pip install -r requirements.txt
 '''
-4. Configure Your Gemini API Key
+**4. Configure Your Gemini API Key**
 '''
     Create a .env file in the project root directory and add your Google AI Studio API key:
 
     Code snippet
     your_api_key
 '''
-5. Run the Application
+**5. Run the Application**
 '''
     Bash
     streamlit run app.py

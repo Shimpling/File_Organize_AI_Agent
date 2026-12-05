@@ -32,14 +32,14 @@ Strict DSL Grammar Constraints: Restricts model output to four line-by-line comm
 
 Few-Shot Prompting: Supplies multi-step input/output examples demonstrating proper operation ordering (e.g., RENAME before MOVE) and safe handling of filenames containing spaces.
 
-Support DSL command
+**Support DSL command**
 
-'''
+```
     MKDIR "<folder_path>"                       # Create top-level or nested folders
     RENAME "<current_rel_path>" "<new_name>"    # Rename a file in place (filename only)
     MOVE "<source_rel_path>" "<dest_folder>"    # Move a file into a target folder
     DELETE "<target_rel_path>"                  # Remove a file or folder (requires confirmation)
-'''
+```
 
 Error Handling & Safety Checks
 Path-Traversal Sandbox Jail (_safe_path): Every path is resolved against sandbox_workspace/ using os.path.commonpath(). Any attempt to escape the sandbox using ../ or leading slashes raises a Security Violation before touching disk.
@@ -52,43 +52,46 @@ API Rate-Limit Resilience: generate_dsl_plan() catches transient 429 (rate limit
 
 Persistent Audit Trail: Every SUCCESS, BLOCKED, and ERROR action is recorded with a UTC timestamp in audit.log.
 
-🚀 Local Setup & Installation
+**🚀 Local Setup & Installation**
 **1. Clone the Repository**
 
+```
     git clone [https://github.com/Shimpling/File_Organize_AI_Agent.git](https://github.com/Shimpling/File_Organize_AI_Agent.git)
     cd File_Organize_AI_Agent
+```
 
 **2. Create and Activate a Virtual Environment**
 Windows (PowerShell):
-'''
+```
     PowerShell
 
     python -m venv venv
     .\venv\Scripts\Activate.ps1
-'''
+```
 macOS / Linux / Git Bash:
-'''
+```
     Bash
 
     python3 -m venv venv
     source venv/bin/activate
-'''
+```
+
 **3. Install Dependencies**
-'''
+```
     Bash
 
     python -m pip install -r requirements.txt
-'''
+```
 **4. Configure Your Gemini API Key**
-'''
+```
     Create a .env file in the project root directory and add your Google AI Studio API key:
 
     Code snippet
     your_api_key
-'''
+```
 **5. Run the Application**
-'''
+```
     Bash
     streamlit run app.py
-'''
+```
 Open http://localhost:8501 in your browser, use the sidebar to load sample messy files (or upload your own), generate a DSL plan, confirm execution, and download organized_bundle.zip
